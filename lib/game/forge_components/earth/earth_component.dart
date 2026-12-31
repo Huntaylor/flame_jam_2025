@@ -8,7 +8,7 @@ import 'package:flame_jam_2025/game/blocs/game/game_bloc.dart';
 import 'package:flame_jam_2025/game/blocs/wave/wave_bloc.dart';
 import 'package:flame_jam_2025/game/forge_components/asteroids/asteroid_component.dart';
 import 'package:flame_jam_2025/game/satellites_game.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:logging/logging.dart';
 
 class EarthComponent extends BodyComponent<SatellitesGame>
@@ -60,17 +60,29 @@ class EarthComponent extends BodyComponent<SatellitesGame>
       type: BodyType.static,
       position: Vector2.zero(),
     );
-    final body = world.createBody(def)..userData = this;
 
-    final circle = CircleShape(
-      position: game.earthPosition,
+    final circle = Circle(
+      center: game.earthPosition,
       radius: game.earthSize,
     );
+    final body = world.createBody(def)
+      ..userData = this
+      ..createShape(
+          circle,
+          ShapeDef(
+              isSensor: true,
+              enableSensorEvents: true,
+              enableContactEvents: true));
 
-    final fixtureDef = FixtureDef(circle, isSensor: true);
+    // final circle = ShapeDef(
+    //   position: game.earthPosition,
+    //   radius: game.earthSize,
+    // );
 
-    body.createFixture(fixtureDef);
-    body.synchronizeFixtures();
+    // final fixtureDef = FixtureDef(circle, isSensor: true);
+    // body.createShape(circle);
+    // body.createFixture(fixtureDef);
+    // body.synchronizeFixtures();
 
     return body;
   }

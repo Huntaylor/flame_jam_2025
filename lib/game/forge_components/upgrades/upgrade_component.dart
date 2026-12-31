@@ -7,7 +7,7 @@ import 'package:flame_forge2d/flame_forge2d.dart';
 import 'package:flame_jam_2025/game/blocs/upgrades/upgrades_bloc.dart';
 import 'package:flame_jam_2025/game/forge_components/asteroids/asteroid_component.dart';
 import 'package:flame_jam_2025/game/satellites_game.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:logging/logging.dart';
 
 enum LocalUpgradeType { speed, size, damage, quantity }
@@ -227,12 +227,14 @@ class UpgradeComponent extends BodyComponent<SatellitesGame>
       position: newPosition,
     );
 
-    final body = world.createBody(def)..userData = this;
-    final fixtureDef = FixtureDef(
-      CircleShape(radius: 1.5),
-      isSensor: true,
-    );
-    body.createFixture(fixtureDef);
+    final body = world.createBody(def)
+      ..userData = this
+      ..createShape(Circle(radius: 1.5), ShapeDef(isSensor: true, enableSensorEvents: true, enableContactEvents:true));
+    // final fixtureDef = FixtureDef(
+    //   CircleHitbox(radius: 1.5),
+    //   isSensor: true,
+    // );
+    // body.createFixture(fixtureDef);
 
     final corner = Vector2(game.camera.visibleWorldRect.size.width, 10);
 

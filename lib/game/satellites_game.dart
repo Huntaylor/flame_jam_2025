@@ -3,7 +3,6 @@ import 'dart:math';
 import 'dart:ui' as ui;
 
 import 'package:app_ui/app_ui.dart';
-import 'package:flame/camera.dart';
 import 'package:flame/components.dart';
 import 'package:flame/events.dart';
 import 'package:flame/flame.dart';
@@ -23,12 +22,12 @@ import 'package:flame_jam_2025/game/forge_components/earth/earth_component.dart'
 import 'package:flame_jam_2025/game/forge_components/earth/earth_gravity_component.dart';
 import 'package:flame_jam_2025/game/forge_components/jupiter/jupiter_component.dart';
 import 'package:flame_jam_2025/game/forge_components/jupiter/jupiter_gravity_component.dart';
-import 'package:flame_jam_2025/game/forge_components/jupiter/jupiter_gravity_repellent_component.dart';
+// import 'package:flame_jam_2025/game/forge_components/jupiter/jupiter_gravity_repellent_component.dart';
 import 'package:flame_jam_2025/game/forge_components/jupiter/jupiter_health_bar_component.dart';
 import 'package:flame_jam_2025/game/forge_components/satellite/satellite_component.dart';
 import 'package:flame_jam_2025/game/managers/asteroid_spawn_manager.dart';
 import 'package:flame_jam_2025/game/managers/wave_manager.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:logging/logging.dart';
 
 class SatellitesGame extends Forge2DGame
@@ -81,7 +80,7 @@ class SatellitesGame extends Forge2DGame
   late ui.Image jupiterImage;
   late JupiterComponent jupiterComponent;
   late JupiterGravityComponent jupiterGravityComponent;
-  late JupiterGravityRepellentComponent jupiterGravityRepellentComponent;
+  // late JupiterGravityRepellentComponent jupiterGravityRepellentComponent;
   late JupiterHealthBarComponent jupiterSanityBarComponent;
 
   late SatelliteComponent satelliteComponent;
@@ -153,7 +152,7 @@ class SatellitesGame extends Forge2DGame
   }
 
   @override
-  FutureOr<void> onLoad() async {
+  Future<void> onLoad() async {
     Flame.device.setLandscapeLeftOnly();
     Flame.device.fullScreen();
 
@@ -187,7 +186,7 @@ class SatellitesGame extends Forge2DGame
     world.addAll([
       jupiterComponent,
       jupiterGravityComponent,
-      jupiterGravityRepellentComponent,
+      // jupiterGravityRepellentComponent,
       earthGravityComponent,
       earthComponent
     ]);
@@ -392,6 +391,18 @@ class SatellitesGame extends Forge2DGame
         gameBloc.add(GameStarted());
       },
     );
+    // playButton = SatelliteHudButton(
+    //   position:
+    //       Vector2(camera.viewport.size.x / 20, camera.viewport.size.y / 2.5),
+    //   button: TextComponent(
+    //     text: '-Sandbox Mode-',
+    //     textRenderer: TextPaint(
+    //       style:
+    //           SatellitesTextStyle.titleLarge.copyWith(color: Colors.blueGrey),
+    //     ),
+    //   ),
+    //   onPressed: () {},
+    // );
 
     muteButton = SatelliteHudButton(
       position:
@@ -454,7 +465,7 @@ class SatellitesGame extends Forge2DGame
       priority: 1,
     );
 
-    jupiterGravityRepellentComponent = JupiterGravityRepellentComponent();
+    // jupiterGravityRepellentComponent = JupiterGravityRepellentComponent();
 
     jupiterGravityComponent = JupiterGravityComponent();
     jupiterSanityBarComponent = JupiterHealthBarComponent(
@@ -513,11 +524,10 @@ class SatellitesGame extends Forge2DGame
       position: Vector2(50, 200),
     );
 
-    final viewfinder = Viewfinder();
+    final viewfinder = Forge2DViewfinder(metersToPixels: 10);
 
-    viewfinder
-      ..anchor = Anchor.topLeft
-      ..zoom = 10;
+    viewfinder.anchor = Anchor.topLeft;
+
     camera = CameraComponent.withFixedResolution(
       width: gameWidth,
       height: gameHeight,

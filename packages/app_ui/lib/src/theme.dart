@@ -1,6 +1,6 @@
 import 'package:app_ui/src/colors.dart';
 import 'package:app_ui/src/typography/typography.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 const _smallTextScaleFactor = 0.80;
 const _largeTextScaleFactor = 1.20;

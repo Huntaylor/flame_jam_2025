@@ -1,6 +1,6 @@
 part of 'game_bloc.dart';
 
-enum GameStatus { mainMenu, start, end }
+enum GameStatus { mainMenu, start, end, sandbox }
 
 enum GameOverType { initial, earthDestroyed, satelliteOverwhelm }
 
@@ -16,12 +16,14 @@ class GameState extends Equatable {
   final GameOverType gameOverType;
 
   bool get isGameOver => gameStatus == GameStatus.end;
+  bool get isSandbox => gameStatus == GameStatus.sandbox;
   bool get isMainMenu => gameStatus == GameStatus.mainMenu;
   bool get isStart => gameStatus == GameStatus.start;
 
   bool get isNotGameOver => gameStatus != GameStatus.end;
   bool get isNotMainMenu => gameStatus != GameStatus.mainMenu;
   bool get isNotStart => gameStatus != GameStatus.start;
+  bool get isNotSandbox => gameStatus != GameStatus.sandbox;
 
   @override
   List<Object?> get props => _$props;

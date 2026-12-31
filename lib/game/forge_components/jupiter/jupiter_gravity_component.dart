@@ -5,7 +5,7 @@ import 'package:flame_forge2d/flame_forge2d.dart';
 import 'package:flame_jam_2025/game/forge_components/asteroids/asteroid_component.dart';
 import 'package:flame_jam_2025/game/forge_components/satellite/satellite_component.dart';
 import 'package:flame_jam_2025/game/satellites_game.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:logging/logging.dart';
 
 class JupiterGravityComponent extends BodyComponent<SatellitesGame>
@@ -21,7 +21,13 @@ class JupiterGravityComponent extends BodyComponent<SatellitesGame>
   final double jupiterGravity = 24.79;
   final double jupiterMass = 254.0;
 
-  final double limiter = 40;
+  final double limiter = 50;
+
+  @override
+  Future<void> onLoad() {
+    debugMode = true;
+    return super.onLoad();
+  }
 
   @override
   void beginContact(Object other, Contact contact) async {
@@ -98,47 +104,51 @@ class JupiterGravityComponent extends BodyComponent<SatellitesGame>
   }
 
   void createGravityJoint(Body satelliteBody) {
-    final distanceJointDef = DistanceJointDef()
-      ..initialize(
-        satelliteBody,
-        body,
-        satelliteBody.worldCenter,
-        game.jupiterPosition,
-      )
-      ..length = 25
-      ..frequencyHz = 0.7
-      ..dampingRatio = 0.9;
-
-    game.world.createJoint(DistanceJoint(distanceJointDef));
+    final distanceJointDef = DistanceJointDef(
+      bodyA: satelliteBody,
+      bodyB: body,
+      localAnchorA: satelliteBody.worldCenterOfMass,
+      localAnchorB: game.jupiterPosition,
+      length: 25,
+      dampingRatio: 0.9,
+      hertz: 0.7,
+    );
+    game.world.physicsWorld.createDistanceJoint(distanceJointDef);
   }
 
   @override
   Body createBody() {
     final bodyDef = BodyDef(position: Vector2.zero());
-    final body = world.createBody(bodyDef)..userData = this;
-    final circle = CircleShape(
-      position: game.jupiterPosition,
+
+    final circle = Circle(
+      center: game.jupiterPosition,
       radius: game.jupiterSize * 4,
     );
 
-    final fixtureDef = FixtureDef(circle, isSensor: true);
-    body.createFixture(fixtureDef);
-    body.synchronizeFixtures();
+    final _body = world.createBody(bodyDef)
+      ..userData = this
+      ..createShape(
+          circle,
+          ShapeDef(
+              isSensor: true,
+              enableSensorEvents: true,
+              enableContactEvents: true));
 
-    return body;
+    return _body;
   }
 
   void applyGravity(Body objectBody, double dt) {
     final jupiterPosition = game.jupiterPosition.clone();
 
-    Vector2 gravityDirection = jupiterPosition..sub(objectBody.worldCenter);
+    Vector2 gravityDirection = jupiterPosition
+      ..sub(objectBody.worldCenterOfMass);
 
-    final distance = objectBody.worldCenter.distanceTo(
+    final distance = objectBody.worldCenterOfMass.distanceTo(
       jupiterPosition,
     );
 
     final gravity = (jupiterGravity *
-        (objectBody.getMassData().mass * jupiterMass % pow(distance, 2)));
+        (objectBody.massData.mass * jupiterMass % pow(distance, 2)));
 
     gravityDirection.scaleTo(gravity * dt);
 
@@ -152,7 +162,7 @@ class JupiterGravityComponent extends BodyComponent<SatellitesGame>
     } else {
       objectBody.applyForce(
         gravityDirection,
-        point: objectBody.worldCenter,
+        point: objectBody.worldCenterOfMass,
       );
     }
   }

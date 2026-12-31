@@ -1,5 +1,5 @@
 import 'package:flame_jam_2025/game/satellites_game.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class GameOver extends StatelessWidget {
   final SatellitesGame game;

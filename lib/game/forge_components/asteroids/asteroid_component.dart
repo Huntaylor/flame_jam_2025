@@ -9,7 +9,7 @@ import 'package:flame_jam_2025/game/forge_components/earth/earth_component.dart'
 import 'package:flame_jam_2025/game/forge_components/earth/earth_gravity_component.dart';
 import 'package:flame_jam_2025/game/forge_components/satellite/satellite_component.dart';
 import 'package:flame_jam_2025/game/satellites_game.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:logging/logging.dart';
 
 enum AsteroidState { firing, orbitingJupiter, spawned, destroyed }
@@ -71,8 +71,6 @@ class AsteroidComponent extends BodyComponent<SatellitesGame>
 
   bool shouldRepel = false;
 
-  late FixtureDef fixtureDefCircle;
-
   late double turningDirection;
   Random random = Random();
 
@@ -97,7 +95,7 @@ class AsteroidComponent extends BodyComponent<SatellitesGame>
     if (isFiring) {
       body.setTransform(
         position,
-        angle + -turningDirection,
+        Rot.fromAngle(angle + -turningDirection),
       );
       if (body.linearVelocity != fireVel) {
         body.linearVelocity = fireVel;
@@ -156,21 +154,34 @@ class AsteroidComponent extends BodyComponent<SatellitesGame>
   Body createBody() {
     final _currentPosition = isFiring ? newPosition : startPosition;
     final def = BodyDef(
-      bullet: true,
+      isBullet: true,
       userData: this,
       type: BodyType.dynamic,
       position: _currentPosition,
     );
 
     final body = world.createBody(def)..userData = this;
-    final circle =
-        CircleShape(radius: .5 + (sizeScaling ?? 0), position: Vector2.zero());
+    // final circle =
+    //     CircleHitbox(radius: .5 + (sizeScaling ?? 0), position: Vector2.zero());
 
-    fixtureDefCircle = FixtureDef(circle, isSensor: true);
+    final circle = Circle(
+      center: Vector2.zero(),
+      radius: .5 + (sizeScaling ?? 0),
+    );
 
-    body.createFixture(fixtureDefCircle);
-    body.synchronizeFixtures();
-    body.setMassData(MassData()..mass = 1.2);
+    body.createShape(
+        circle,
+        ShapeDef(
+            isSensor: true,
+            enableContactEvents: true,
+            enableSensorEvents: true));
+
+    // fixtureDefCircle = FixtureDef(circle, isSensor: true);
+
+    // body.createFixture(fixtureDefCircle);
+    // body.synchronizeFixtures();
+    body.applyMassFromShapes();
+    // body.setMassData(MassData()..mass = 1.2);
 
     if (isFiring) {
       var speed = 25 + (speedScaling ?? 0);

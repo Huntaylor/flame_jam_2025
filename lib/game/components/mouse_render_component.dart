@@ -3,7 +3,7 @@ import 'dart:math' as math;
 import 'package:flame/components.dart';
 import 'package:flame/events.dart';
 import 'package:flame_jam_2025/game/satellites_game.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class MouseRenderComponent extends Component
     with HasGameReference<SatellitesGame>, TapCallbacks {
@@ -35,7 +35,7 @@ class MouseRenderComponent extends Component
         final firstAsteroids = game.asteroids.firstWhere((e) => e.isOrbiting);
 
         final position = game.camera.viewfinder
-            .localToGlobal(firstAsteroids.body.worldCenter);
+            .localToGlobal(firstAsteroids.body.worldCenterOfMass);
 
         final direction = (lineSegment - position).normalized();
 
@@ -102,7 +102,7 @@ class MouseRenderComponent extends Component
       final firstAsteroids = game.asteroids.firstWhere((e) => e.isOrbiting);
 
       final position =
-          game.camera.localToGlobal(firstAsteroids.body.worldCenter);
+          game.camera.localToGlobal(firstAsteroids.body.worldCenterOfMass);
       final positionDelta = position - previousPosition;
 
       if (game.lineSegment! != Vector2.zero()) {

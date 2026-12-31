@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:app_ui/app_ui.dart';
 import 'package:flame/game.dart';
 import 'package:flame_jam_2025/game/blocs/game/game_bloc.dart';
@@ -10,7 +8,7 @@ import 'package:flame_jam_2025/overlays/game_over.dart';
 import 'package:flame_jam_2025/overlays/pause_menu.dart';
 import 'package:flame_jam_2025/overlays/upgrade_overlay.dart';
 import 'package:flame_jam_2025/overlays/victory_overlay.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class MyGame extends StatelessWidget {
@@ -73,8 +71,8 @@ class _GameViewState extends State<GameView> {
             'Upgrades': (_, game) => UpgradeOverlay(game: game),
           },
           gameFactory: () => SatellitesGame(
-            isNotMobile: (!Platform.isAndroid && !Platform.isIOS),
-            isAndroidOriOS: (Platform.isAndroid || Platform.isIOS),
+            isNotMobile: /* (!Platform.isAndroid && !Platform.isIOS) */ true,
+            isAndroidOriOS: /* (Platform.isAndroid || Platform.isIOS), */ false,
             isPlaying: widget.isPlaying ?? true,
             waveBloc: context.read<WaveBloc>(),
             gameBloc: context.read<GameBloc>(),

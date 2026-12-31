@@ -36,13 +36,13 @@ class JupiterComponent extends BodyComponent<SatellitesGame>
     );
     final body = world.createBody(def)..userData = this;
 
-    // final circle = CircleShape(
+    // final circle = CircleHitbox(
     //   position: game.jupiterPosition,
     //   radius: game.jupiterSize,
     // );
 
     // body.createFixtureFromShape(circle);
-    body.synchronizeFixtures();
+    // body.synchronizeFixtures();
 
     return body;
   }

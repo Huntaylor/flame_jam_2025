@@ -1,0 +1,447 @@
+{
+  "version": 1,
+  "grid": {
+    "size": 1,
+    "snap": true,
+    "visible": true,
+    "labels": true,
+    "majorEvery": 1
+  },
+  "polygons": [
+    {
+      "id": "pmy1tc16a5fvms",
+      "name": "Fast Satellite 1",
+      "color": "#e57373",
+      "points": [
+        { "x": -4, "y": 1 },
+        { "x": 4, "y": 1 },
+        { "x": 2, "y": 3 },
+        { "x": -2, "y": 3 }
+      ],
+      "visible": true,
+      "group": "pmy1td270ako6j"
+    },
+    {
+      "id": "pmy1tckl77imgm",
+      "name": "Fast Satellite 2",
+      "color": "#e57373",
+      "points": [
+        { "x": -2, "y": 9 },
+        { "x": 2, "y": 9 },
+        { "x": 4, "y": 11 },
+        { "x": -4, "y": 11 }
+      ],
+      "visible": true,
+      "group": "pmy1td270ako6j"
+    },
+    {
+      "id": "pmy1tcg3e6cygu",
+      "name": "Fast Satellite 3",
+      "color": "#ba68c8",
+      "points": [
+        { "x": -2, "y": 3 },
+        { "x": -2, "y": 9 },
+        { "x": 2, "y": 9 },
+        { "x": 2, "y": 3 }
+      ],
+      "visible": true,
+      "group": "pmy1td270ako6j"
+    },
+    {
+      "id": "pmy1tcscv89h9a",
+      "name": "Fast Satellite 4",
+      "color": "#fff176",
+      "points": [
+        { "x": 2, "y": 5 },
+        { "x": 12, "y": 5 },
+        { "x": 12, "y": 7 },
+        { "x": 2, "y": 7 }
+      ],
+      "visible": true,
+      "group": "pmy1td270ako6j"
+    },
+    {
+      "id": "pmy1tcwih98uqm",
+      "name": "Fast Satellite 5",
+      "color": "#f06292",
+      "points": [
+        { "x": -2, "y": 5 },
+        { "x": -2, "y": 7 },
+        { "x": -12, "y": 7 },
+        { "x": -12, "y": 5 }
+      ],
+      "visible": true,
+      "group": "pmy1td270ako6j"
+    },
+    {
+      "id": "pmy1ui38ca81t3",
+      "name": "Boss Satellite 5",
+      "color": "#81c784",
+      "points": [
+        { "x": -44, "y": 49 },
+        { "x": -52, "y": 49 },
+        { "x": -52, "y": 27 },
+        { "x": -44, "y": 27 }
+      ],
+      "visible": true,
+      "group": "pmy1uqel3famfb"
+    },
+    {
+      "id": "pmy1unkvbbckf1",
+      "name": "Boss Satellite 4",
+      "color": "#81c784",
+      "points": [
+        { "x": -24, "y": 2 },
+        { "x": -20, "y": 9 },
+        { "x": -40, "y": 20 },
+        { "x": -44, "y": 13 }
+      ],
+      "visible": true,
+      "group": "pmy1uqel3famfb"
+    },
+    {
+      "id": "pmy1uokkud4gc",
+      "name": "Boss Satellite 3",
+      "color": "#81c784",
+      "points": [
+        { "x": -52, "y": 13 },
+        { "x": -56, "y": 20 },
+        { "x": -76, "y": 9 },
+        { "x": -72, "y": 2 }
+      ],
+      "visible": true,
+      "group": "pmy1uqel3famfb"
+    },
+    {
+      "id": "pmy1uhjsp9bavb",
+      "name": "Boss Satellite 1",
+      "color": "#4db6ac",
+      "points": [
+        { "x": -44, "y": 13.0718 },
+        { "x": -40, "y": 20 },
+        { "x": -44, "y": 26.9282 },
+        { "x": -52, "y": 26.9282 },
+        { "x": -56, "y": 20 },
+        { "x": -52, "y": 13.0718 }
+      ],
+      "visible": true,
+      "shape": {
+        "kind": "regularPolygon",
+        "params": {
+          "sides": 6,
+          "radius": 8
+        },
+        "center": { "x": -48, "y": 20 },
+        "rotation": 30
+      },
+      "group": "pmy1uqel3famfb"
+    },
+    {
+      "id": "pmy1uoxetedkwb",
+      "name": "Boss Satellite 2",
+      "color": "#90a4ae",
+      "points": [
+        { "x": -48, "y": 56 },
+        { "x": -52, "y": 49 },
+        { "x": -44, "y": 49 }
+      ],
+      "visible": true,
+      "group": "pmy1uqel3famfb"
+    },
+    {
+      "id": "pmy1ti5k1e47w1",
+      "name": "Hard Satellite 1",
+      "color": "#4db6ac",
+      "points": [
+        { "x": -4, "y": 46 },
+        { "x": 0, "y": 42 },
+        { "x": 4, "y": 46 }
+      ],
+      "visible": true,
+      "group": "pmy1uc78t1cmic"
+    },
+    {
+      "id": "pmy1ti5k1f8ck0",
+      "name": "Hard Satellite 2",
+      "color": "#4db6ac",
+      "points": [
+        { "x": -3, "y": 42 },
+        { "x": -3, "y": 20 },
+        { "x": 3, "y": 20 },
+        { "x": 3, "y": 42 }
+      ],
+      "visible": true,
+      "group": "pmy1uc78t1cmic"
+    },
+    {
+      "id": "pmy1ti5k2gb2ge",
+      "name": "Hard Satellite 3",
+      "color": "#fff176",
+      "points": [
+        { "x": -14, "y": 39 },
+        { "x": -14, "y": 35 },
+        { "x": -3, "y": 35 },
+        { "x": -3, "y": 39 }
+      ],
+      "visible": true,
+      "group": "pmy1uc78t1cmic"
+    },
+    {
+      "id": "pmy1ti5k2hizd3",
+      "name": "Hard Satellite 4",
+      "color": "#f06292",
+      "points": [
+        { "x": 14, "y": 39 },
+        { "x": 14, "y": 35 },
+        { "x": 3, "y": 35 },
+        { "x": 3, "y": 39 }
+      ],
+      "visible": true,
+      "group": "pmy1uc78t1cmic"
+    },
+    {
+      "id": "pmy1ti5k2i4m82",
+      "name": "Hard Satellite 5",
+      "color": "#a1887f",
+      "points": [
+        { "x": 3, "y": 24 },
+        { "x": 3, "y": 20 },
+        { "x": 14, "y": 20 },
+        { "x": 14, "y": 24 }
+      ],
+      "visible": true,
+      "group": "pmy1uc78t1cmic"
+    },
+    {
+      "id": "pmy1ti5k2j3at8",
+      "name": "Hard Satellite 6",
+      "color": "#90a4ae",
+      "points": [
+        { "x": -3, "y": 24 },
+        { "x": -3, "y": 20 },
+        { "x": -14, "y": 20 },
+        { "x": -14, "y": 24 }
+      ],
+      "visible": true,
+      "group": "pmy1uc78t1cmic"
+    },
+    {
+      "id": "pmy1so2wo94vep",
+      "name": "Medium Satellite 5",
+      "color": "#81c784",
+      "points": [
+        { "x": -42, "y": -17 },
+        { "x": -47, "y": -13 },
+        { "x": -37, "y": -13 }
+      ],
+      "visible": true,
+      "group": "pmy1teo7vc9m5l"
+    },
+    {
+      "id": "pmy1sn8n97kxm",
+      "name": "Medium Satellite 4",
+      "color": "#90a4ae",
+      "points": [
+        { "x": -37, "y": -28 },
+        { "x": -47, "y": -28 },
+        { "x": -47, "y": -17 },
+        { "x": -37, "y": -17 }
+      ],
+      "visible": true,
+      "group": "pmy1teo7vc9m5l"
+    },
+    {
+      "id": "pmy1smsw669bz7",
+      "name": "Medium Satellite 3",
+      "color": "#a1887f",
+      "points": [
+        { "x": -47, "y": -32 },
+        { "x": -37, "y": -32 },
+        { "x": -42, "y": -28 }
+      ],
+      "visible": true,
+      "group": "pmy1teo7vc9m5l"
+    },
+    {
+      "id": "pmy1sthmhf3qyi",
+      "name": "Medium Satellite 2",
+      "color": "#fff176",
+      "points": [
+        { "x": -34, "y": -16 },
+        { "x": -34, "y": -20 },
+        { "x": -37, "y": -20 },
+        { "x": -37, "y": -25 },
+        { "x": -34, "y": -25 },
+        { "x": -34, "y": -29 },
+        { "x": -15, "y": -29 },
+        { "x": -15, "y": -16 }
+      ],
+      "visible": true,
+      "group": "pmy1teo7vc9m5l"
+    },
+    {
+      "id": "pmy1srta7ea579",
+      "name": "Medium Satellite 1",
+      "color": "#fff176",
+      "points": [
+        { "x": -69, "y": -16 },
+        { "x": -69, "y": -29 },
+        { "x": -50, "y": -29 },
+        { "x": -50, "y": -25 },
+        { "x": -47, "y": -25 },
+        { "x": -47, "y": -20 },
+        { "x": -50, "y": -20 },
+        { "x": -50, "y": -16 }
+      ],
+      "visible": true,
+      "group": "pmy1teo7vc9m5l"
+    },
+    {
+      "id": "pmy0peu3o4ggx9",
+      "name": "Small Satellite 4",
+      "color": "#ffb74d",
+      "points": [
+        { "x": 10, "y": -16 },
+        { "x": 2, "y": -16 },
+        { "x": 2, "y": -13 },
+        { "x": 10, "y": -13 }
+      ],
+      "visible": true,
+      "group": "pmy1teyejdf4vf"
+    },
+    {
+      "id": "pmy0pepv035p59",
+      "name": "Small Satellite 3",
+      "color": "#ffb74d",
+      "points": [
+        { "x": -2, "y": -16 },
+        { "x": -10, "y": -16 },
+        { "x": -10, "y": -13 },
+        { "x": -2, "y": -13 }
+      ],
+      "visible": true,
+      "group": "pmy1teyejdf4vf"
+    },
+    {
+      "id": "pmy0pei6026mqe",
+      "name": "Small Satellite 2",
+      "color": "#81c784",
+      "points": [
+        { "x": 0, "y": -10 },
+        { "x": -2, "y": -8 },
+        { "x": 2, "y": -8 }
+      ],
+      "visible": true,
+      "group": "pmy1teyejdf4vf"
+    },
+    {
+      "id": "pmy0pealc1foii",
+      "name": "Small Satellite 1",
+      "color": "#4fc3f7",
+      "points": [
+        { "x": -2, "y": -18 },
+        { "x": -2, "y": -10 },
+        { "x": 2, "y": -10 },
+        { "x": 2, "y": -18 }
+      ],
+      "visible": true,
+      "group": "pmy1teyejdf4vf"
+    }
+  ],
+  "groups": [
+    {
+      "id": "pmy1td270ako6j",
+      "name": "Fast Satellite",
+      "physics": {
+        "isSensor": true,
+        "enableSensorEvents": true,
+        "enableContactEvents": true,
+        "categoryBits": 2,
+        "groupIndex": 1
+      }
+    },
+    {
+      "id": "pmy1teo7vc9m5l",
+      "name": "Medium Satellite",
+      "physics": {
+        "isSensor": true,
+        "enableSensorEvents": true,
+        "enableContactEvents": true,
+        "categoryBits": 2,
+        "groupIndex": 1
+      }
+    },
+    {
+      "id": "pmy1teyejdf4vf",
+      "name": "Small Satellite",
+      "physics": {
+        "isSensor": true,
+        "enableSensorEvents": true,
+        "enableContactEvents": true,
+        "categoryBits": 2,
+        "groupIndex": 1
+      }
+    },
+    {
+      "id": "pmy1uc78t1cmic",
+      "name": "Hard Satellite",
+      "physics": {
+        "isSensor": true,
+        "enableSensorEvents": true,
+        "enableContactEvents": true,
+        "categoryBits": 2,
+        "groupIndex": 1
+      }
+    },
+    {
+      "id": "pmy1uqel3famfb",
+      "name": "Boss Satellite",
+      "physics": {
+        "isSensor": true,
+        "enableSensorEvents": true,
+        "enableContactEvents": true,
+        "categoryBits": 2,
+        "groupIndex": 1
+      }
+    }
+  ],
+  "export": {
+    "target": "forge2d",
+    "className": "SatelliteShapes",
+    "origin": "boundsCenter",
+    "grouping": "groups",
+    "precision": 2,
+    "nativeCircles": true,
+    "nativeRectangles": true,
+    "flameOutput": "vertices",
+    "flamePaint": true,
+    "flameSplitConvex": false,
+    "forgeApi": "v3",
+    "pixelsPerMeter": 10,
+    "bodyType": "dynamic",
+    "forgeOutput": "specs",
+    "forgeMode": "polygons",
+    "density": 1,
+    "friction": 0,
+    "restitution": 0,
+    "rollingResistance": 0,
+    "tangentSpeed": 0,
+    "isSensor": false,
+    "enableSensorEvents": false,
+    "enableContactEvents": false,
+    "enableHitEvents": false,
+    "enablePreSolveEvents": false,
+    "categoryBits": 1,
+    "maskBits": 65535,
+    "groupIndex": 0,
+    "userMaterialId": 0,
+    "customColor": 0,
+    "invokeContactCreation": true,
+    "updateBodyMass": true,
+    "flipY": false,
+    "bodyComponents": true,
+    "regenerateOnSave": true,
+    "dartPath": "../forge_components/satellite/behaviors/satellite_polygons.dart"
+  },
+  "background": null
+}

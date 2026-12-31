@@ -5,7 +5,7 @@ import 'dart:async';
 import 'package:app_ui/app_ui.dart';
 import 'package:flame/components.dart';
 import 'package:flame_jam_2025/game/satellites_game.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class JupiterHealthBarComponent extends PositionComponent
     with HasGameReference<SatellitesGame> {

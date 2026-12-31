@@ -10,6 +10,13 @@
 analyzer:
   errors:
     no_leading_underscores_for_local_identifiers: ignore
+  exclude:
+    - build/**
+    - android/**
+    - ios/**
+    - web/**
+    - windows/**
+    - macos/**
 include:
   - package:flutter_lints/flutter.yaml
   - package:bloc_lint/recommended.yaml

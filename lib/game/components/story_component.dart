@@ -6,7 +6,7 @@ import 'package:flame_bloc/flame_bloc.dart';
 import 'package:flame_jam_2025/game/blocs/wave/wave_bloc.dart';
 import 'package:flame_jam_2025/game/forge_components/satellite/satellite_component.dart';
 import 'package:flame_jam_2025/game/satellites_game.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:logging/logging.dart';
 
 class StoryComponent extends PositionComponent
@@ -107,22 +107,22 @@ class StoryComponent extends PositionComponent
     currentWinningCountry();
     _log.info(await updateText());
 
-    add(
-      TextBoxComponent(
-        priority: 5,
-        align: Anchor.center,
-        boxConfig: TextBoxConfig(
-          timePerChar: 0.05,
-          growingBox: true,
-        ),
-        textRenderer: TextPaint(
-            style: SatellitesTextStyle.headlineSmall
-                .copyWith(fontSize: 12, color: Colors.blueGrey[100])),
-        text: await updateText(),
-        onComplete: () => readingTimer.start(),
-        position: Vector2.zero(),
+    final storyTextComponent = TextBoxComponent(
+      priority: 5,
+      align: Anchor.center,
+      boxConfig: TextBoxConfig(
+        timePerChar: 0.05,
+        growingBox: true,
       ),
+      textRenderer: TextPaint(
+          style: SatellitesTextStyle.headlineSmall
+              .copyWith(fontSize: 12, color: Colors.blueGrey[100])),
+      text: await updateText(),
+      onComplete: () => readingTimer.start(),
+      position: Vector2.zero(),
     );
+
+    add(storyTextComponent);
   }
 
   @override

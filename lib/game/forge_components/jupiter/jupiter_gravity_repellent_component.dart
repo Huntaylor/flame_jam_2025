@@ -4,15 +4,15 @@ import 'package:flame/components.dart';
 import 'package:flame_forge2d/flame_forge2d.dart';
 import 'package:flame_jam_2025/game/forge_components/asteroids/asteroid_component.dart';
 import 'package:flame_jam_2025/game/satellites_game.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class JupiterGravityRepellentComponent extends BodyComponent<SatellitesGame>
     with ContactCallbacks {
   JupiterGravityRepellentComponent({super.priority})
       : super(
           paint: Paint()
-            // ..color = Colors.red
-            ..color = Colors.transparent
+            ..color = Colors.red
+            // ..color = Colors.transparent
             ..strokeWidth = 0.5
             ..style = PaintingStyle.stroke,
         );
@@ -28,6 +28,7 @@ class JupiterGravityRepellentComponent extends BodyComponent<SatellitesGame>
       orbitingAsteroids.add(other);
       other.shouldRepel = true;
     }
+
     super.beginContact(other, contact);
   }
 
@@ -37,7 +38,11 @@ class JupiterGravityRepellentComponent extends BodyComponent<SatellitesGame>
       if (orbitingAsteroids.isNotEmpty) {
         other.shouldRepel = false;
         final asteroidBody = orbitingAsteroids.firstWhere(
-          (i) => i.body == contact.getOtherBody(body),
+          (i) {
+            return i.body == other.body;
+          },
+
+          // (i) => i.body == contact.getOtherBody(body),
         );
 
         orbitingAsteroids.remove(asteroidBody);
@@ -62,15 +67,20 @@ class JupiterGravityRepellentComponent extends BodyComponent<SatellitesGame>
   @override
   Body createBody() {
     final bodyDef = BodyDef(position: Vector2.zero());
-    final body = world.createBody(bodyDef)..userData = this;
-    final circle = CircleShape(
-      position: game.jupiterPosition,
+
+    final circle = Circle(
+      center: game.jupiterPosition,
       radius: game.jupiterSize * 1.5,
     );
 
-    final fixtureDef = FixtureDef(circle, isSensor: true);
-    body.createFixture(fixtureDef);
-    body.synchronizeFixtures();
+    final body = world.createBody(bodyDef)
+      ..userData = this
+      ..createShape(
+          circle,
+          ShapeDef(
+              isSensor: true,
+              enableSensorEvents: true,
+              enableContactEvents: true));
 
     return body;
   }
@@ -78,20 +88,21 @@ class JupiterGravityRepellentComponent extends BodyComponent<SatellitesGame>
   void applyRepellent(Body objectBody, double dt) {
     final jupiterPosition = game.jupiterPosition.clone();
 
-    Vector2 gravityDirection = jupiterPosition..sub(objectBody.worldCenter);
+    Vector2 gravityDirection = jupiterPosition
+      ..sub(objectBody.worldCenterOfMass);
 
-    final distance = objectBody.worldCenter.distanceTo(
+    final distance = objectBody.worldCenterOfMass.distanceTo(
       jupiterPosition,
     );
 
     final gravity = (jupiterGravity *
-        (objectBody.getMassData().mass * jupiterMass % pow(distance, 2)));
+        (objectBody.massData.mass * jupiterMass % pow(distance, 2)));
 
     gravityDirection.scaleTo(gravity * dt);
 
     objectBody.applyForce(
       (gravityDirection / 6).inverted(),
-      point: objectBody.worldCenter,
+      point: objectBody.worldCenterOfMass,
     );
   }
 }

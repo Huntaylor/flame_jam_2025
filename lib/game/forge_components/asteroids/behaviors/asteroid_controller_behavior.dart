@@ -10,7 +10,7 @@ import 'package:flame_jam_2025/game/forge_components/asteroids/asteroid_componen
 import 'package:flame_jam_2025/game/forge_components/upgrades/upgrade_component.dart';
 import 'package:flame_jam_2025/game/managers/asteroid_spawn_manager.dart';
 import 'package:flame_jam_2025/game/satellites_game.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:logging/logging.dart';
 
 class AsteroidControllerBehavior extends Behavior<AsteroidComponent>

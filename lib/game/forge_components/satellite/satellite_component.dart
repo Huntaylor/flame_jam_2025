@@ -8,10 +8,11 @@ import 'package:flame_behaviors/flame_behaviors.dart';
 import 'package:flame_jam_2025/game/forge_components/asteroids/asteroid_component.dart';
 import 'package:flame_jam_2025/game/forge_components/jupiter/jupiter_gravity_component.dart';
 import 'package:flame_jam_2025/game/forge_components/satellite/behaviors/satellite_controller_behavior.dart';
-import 'package:flame_jam_2025/game/forge_components/satellite/behaviors/satellite_shapes.dart';
 import 'package:flame_jam_2025/game/satellites_game.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:logging/logging.dart';
+
+import 'behaviors/satellite_polygons.dart';
 
 enum SatelliteState {
   destroyed,
@@ -112,6 +113,8 @@ class SatelliteComponent extends BodyComponent<SatellitesGame>
 
   final Vector2 newPosition;
 
+  late List<ShapeSpec> _shapeSpecs;
+
   final double? stepUpSpeed;
   final double? stepUpHealth;
 
@@ -204,7 +207,7 @@ class SatelliteComponent extends BodyComponent<SatellitesGame>
 
   @override
   Future<void> onLoad() {
-    // debugMode = true;
+    debugMode = true;
     if (isBoss) {
       if (game.waveManager.waveNumber > 10) {
         totalHealth = bossArmor + (game.waveManager.waveNumber * 5);
@@ -237,7 +240,8 @@ class SatelliteComponent extends BodyComponent<SatellitesGame>
       if (game.waveSatellites.contains(this)) {
         game.waveSatellites.remove(this);
       }
-      body.setFixedRotation(false);
+
+      body.fixedRotation = false;
       _setOrbitVelocity();
     }
     super.beginContact(other, contact);
@@ -316,7 +320,7 @@ class SatelliteComponent extends BodyComponent<SatellitesGame>
     if (isBoss) {
       body.setTransform(
         position,
-        angle + -turningDirection,
+        Rot.fromAngle(angle + -turningDirection),
       );
     }
     if (redirectTimer.isRunning()) {
@@ -344,52 +348,84 @@ class SatelliteComponent extends BodyComponent<SatellitesGame>
   Body createBody() {
     final def = BodyDef(
       fixedRotation: true,
-      angle: -45,
+      rotation: Rot.fromAngle(-45),
       userData: this,
       type: BodyType.dynamic,
       position: newPosition,
     );
-
     final _body = world.createBody(def)..userData = this;
 
-    switch (difficulty) {
-      case SatelliteDifficulty.easy:
-        for (var shape in smallerSatellite) {
-          final fixtureDef =
-              FixtureDef(PolygonShape()..set(shape), isSensor: true);
-          _body.createFixture(fixtureDef);
-        }
+    // switch (difficulty) {
+    //   case SatelliteDifficulty.easy:
+    //     for (var shape
+    //         in SatelliteShapes.smallSatelliteShapes(isSensor: true)) {
+    //       _body.createShape(shape.geometry, shape.definition);
 
-      case SatelliteDifficulty.medium:
-        for (var shape in mediumSatellite) {
-          final fixtureDef =
-              FixtureDef(PolygonShape()..set(shape), isSensor: true);
-          _body.createFixture(fixtureDef);
-        }
+    //       // final fixtureDef =
+    //       //     FixtureDef(PolygonShape()..set(shape), isSensor: true);
+    //       // _body.createFixture(fixtureDef);
+    //     }
 
-      case SatelliteDifficulty.hard:
-        for (var shape in hardSatellite) {
-          final fixtureDef =
-              FixtureDef(PolygonShape()..set(shape), isSensor: true);
-          _body.createFixture(fixtureDef);
-        }
+    //   case SatelliteDifficulty.medium:
+    //     _shapeSpecs = SatelliteShapes.mediumSatelliteShapes(isSensor: true);
 
-      case SatelliteDifficulty.boss:
-        for (var shape in bossSatellite) {
-          final fixtureDef =
-              FixtureDef(PolygonShape()..set(shape), isSensor: true);
-          _body.createFixture(fixtureDef);
-        }
+    //   // for (var shape in mediumSatellite) {
+    //   //   final fixtureDef =
+    //   //       FixtureDef(PolygonShape()..set(shape), isSensor: true);
+    //   //   _body.createFixture(fixtureDef);
+    //   //   _body.createShape(_shape);
+    //   // }
 
-      case SatelliteDifficulty.fast:
-        for (var shape in fastSatellite) {
-          final fixtureDef =
-              FixtureDef(PolygonShape()..set(shape), isSensor: true);
-          _body.createFixture(fixtureDef);
-        }
+    //   case SatelliteDifficulty.hard:
+    //     _shapeSpecs = SatelliteShapes.hardSatelliteShapes(isSensor: true);
+    //   // for (var shape in hardSatellite) {
+    //   //   final fixtureDef =
+    //   //       FixtureDef(PolygonShape()..set(shape), isSensor: true);
+    //   //   _body.createFixture(fixtureDef);
+    //   // }
+
+    //   case SatelliteDifficulty.boss:
+    //     _shapeSpecs = SatelliteShapes.bossSatelliteShapes(isSensor: true);
+    //   // for (var shape in bossSatellite) {
+    //   //   final fixtureDef =
+    //   //       FixtureDef(PolygonShape()..set(shape), isSensor: true);
+    //   //   _body.createFixture(fixtureDef);
+    //   // }
+
+    //   case SatelliteDifficulty.fast:
+    //     _shapeSpecs = SatelliteShapes.fastSatelliteShapes(isSensor: true);
+    //   // for (var shape in fastSatellite) {
+    //   //   final fixtureDef =
+    //   //       FixtureDef(PolygonShape()..set(shape), isSensor: true);
+    //   //   _body.createFixture(fixtureDef);
+    //   // }
+    // }
+
+    final shapes = switch (difficulty) {
+      SatelliteDifficulty.easy => SatelliteShapes.smallSatelliteShapes(),
+      SatelliteDifficulty.medium => SatelliteShapes.mediumSatelliteShapes(),
+      SatelliteDifficulty.hard => SatelliteShapes.hardSatelliteShapes(),
+      SatelliteDifficulty.boss => SatelliteShapes.bossSatelliteShapes(),
+      SatelliteDifficulty.fast => SatelliteShapes.fastSatelliteShapes(),
+    };
+    for (final shape in shapes) {
+      _body.createShape(shape.geometry, shape.definition);
     }
 
-    _body.synchronizeFixtures();
+    // shapeSpecs = switch (difficulty) {
+    //   SatelliteDifficulty.easy =>
+    //     SatelliteShapes.smallSatelliteShapes(isSensor: true),
+    //   SatelliteDifficulty.medium =>
+    //     SatelliteShapes.mediumSatelliteShapes(isSensor: true),
+    //   SatelliteDifficulty.hard =>
+    //     SatelliteShapes.hardSatelliteShapes(isSensor: true),
+    //   SatelliteDifficulty.boss =>
+    //     SatelliteShapes.bossSatelliteShapes(isSensor: true),
+    //   SatelliteDifficulty.fast =>
+    //     SatelliteShapes.fastSatelliteShapes(isSensor: true),
+    // };
+
+    // _body.synchronizeFixtures();
     if (!isTooLate) {
       if (past10) {
         final isEvasive = rnd.nextBool();
@@ -423,7 +459,7 @@ class SatelliteComponent extends BodyComponent<SatellitesGame>
       if (game.waveSatellites.contains(this)) {
         game.waveSatellites.remove(this);
       }
-      _body.setFixedRotation(false);
+      _body.fixedRotation = false;
     }
 
     return _body;
@@ -433,7 +469,7 @@ class SatelliteComponent extends BodyComponent<SatellitesGame>
     double speed;
     if (isOutOfOrbit) {
       _body.linearVelocity = startingImpulse!.inverted();
-      _body.clearForces();
+      // _body.clearForces();
     }
     speed = 1 + speedIncrease;
 
