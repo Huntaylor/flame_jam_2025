@@ -22,7 +22,6 @@ import 'package:flame_jam_2025/game/forge_components/earth/earth_component.dart'
 import 'package:flame_jam_2025/game/forge_components/earth/earth_gravity_component.dart';
 import 'package:flame_jam_2025/game/forge_components/jupiter/jupiter_component.dart';
 import 'package:flame_jam_2025/game/forge_components/jupiter/jupiter_gravity_component.dart';
-// import 'package:flame_jam_2025/game/forge_components/jupiter/jupiter_gravity_repellent_component.dart';
 import 'package:flame_jam_2025/game/forge_components/jupiter/jupiter_health_bar_component.dart';
 import 'package:flame_jam_2025/game/forge_components/satellite/satellite_component.dart';
 import 'package:flame_jam_2025/game/managers/asteroid_spawn_manager.dart';
@@ -80,7 +79,6 @@ class SatellitesGame extends Forge2DGame
   late ui.Image jupiterImage;
   late JupiterComponent jupiterComponent;
   late JupiterGravityComponent jupiterGravityComponent;
-  // late JupiterGravityRepellentComponent jupiterGravityRepellentComponent;
   late JupiterHealthBarComponent jupiterSanityBarComponent;
 
   late SatelliteComponent satelliteComponent;
@@ -186,7 +184,6 @@ class SatellitesGame extends Forge2DGame
     world.addAll([
       jupiterComponent,
       jupiterGravityComponent,
-      // jupiterGravityRepellentComponent,
       earthGravityComponent,
       earthComponent
     ]);
@@ -464,8 +461,6 @@ class SatellitesGame extends Forge2DGame
     jupiterComponent = JupiterComponent(
       priority: 1,
     );
-
-    // jupiterGravityRepellentComponent = JupiterGravityRepellentComponent();
 
     jupiterGravityComponent = JupiterGravityComponent();
     jupiterSanityBarComponent = JupiterHealthBarComponent(

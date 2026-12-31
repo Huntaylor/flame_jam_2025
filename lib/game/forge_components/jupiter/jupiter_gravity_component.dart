@@ -22,6 +22,11 @@ class JupiterGravityComponent extends BodyComponent<SatellitesGame>
   final double jupiterMass = 254.0;
 
   final double limiter = 50;
+  final double minDistance = 5;
+
+  /// How aggressively asteroids get nudged toward a clean circular orbit.
+  /// Higher = snaps into a ring faster; lower = looser, more natural drift.
+  final double correctionStrength = 1.5;
 
   @override
   Future<void> onLoad() {
@@ -138,32 +143,40 @@ class JupiterGravityComponent extends BodyComponent<SatellitesGame>
   }
 
   void applyGravity(Body objectBody, double dt) {
-    final jupiterPosition = game.jupiterPosition.clone();
+    final toJupiter = game.jupiterPosition - objectBody.worldCenterOfMass;
+    final distance = max(toJupiter.length, minDistance);
+    final radialDir = toJupiter.normalized();
 
-    Vector2 gravityDirection = jupiterPosition
-      ..sub(objectBody.worldCenterOfMass);
+    final gravity =
+        jupiterGravity * objectBody.massData.mass * jupiterMass / (distance * distance);
 
-    final distance = objectBody.worldCenterOfMass.distanceTo(
-      jupiterPosition,
+    objectBody.applyForce(
+      radialDir.clone()..scale(gravity),
+      point: objectBody.worldCenterOfMass,
     );
 
-    final gravity = (jupiterGravity *
-        (objectBody.massData.mass * jupiterMass % pow(distance, 2)));
+    // Nudge velocity toward a stable circular orbit at the current radius,
+    // instead of leaving the asteroid to whatever ellipse/decay pure
+    // inverse-square gravity would produce from its entry velocity.
+    final tangentDir = Vector2(-radialDir.y, radialDir.x);
+    final velocity = objectBody.linearVelocity;
+    final currentTangentialSpeed = velocity.dot(tangentDir);
+    final currentRadialSpeed = velocity.dot(radialDir);
 
-    gravityDirection.scaleTo(gravity * dt);
+    final tangentSign = currentTangentialSpeed < 0 ? -1.0 : 1.0;
+    final idealTangentialSpeed = sqrt(jupiterGravity * jupiterMass / distance);
+    final tangentialError = idealTangentialSpeed - currentTangentialSpeed.abs();
 
-    final normalizedData = objectBody.linearVelocity.clone().normalize();
+    final correction =
+        (tangentDir.clone()..scale(tangentSign * tangentialError * correctionStrength))
+          ..add(radialDir.clone()..scale(-currentRadialSpeed * correctionStrength));
 
-    if (limiter < normalizedData) {
-      //Max 50, starts to get too fast after that
-      objectBody.applyForce(
-        objectBody.linearVelocity.inverted(),
-      );
-    } else {
-      objectBody.applyForce(
-        gravityDirection,
-        point: objectBody.worldCenterOfMass,
-      );
+    objectBody.applyForce(correction, point: objectBody.worldCenterOfMass);
+
+    //Max 50, starts to get too fast after that
+    if (objectBody.linearVelocity.length > limiter) {
+      objectBody.linearVelocity =
+          objectBody.linearVelocity.normalized()..scale(limiter);
     }
   }
 }
